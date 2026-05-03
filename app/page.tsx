@@ -127,6 +127,8 @@ export default function Home() {
 
           {previewUrl && (
             <div className="mt-4 overflow-hidden rounded-xl border border-slate-700">
+              {/* blob preview URL is user-local and unsuitable for next/image optimization */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={previewUrl} alt="Parchee preview" className="h-52 w-full object-cover" />
             </div>
           )}

@@ -112,8 +112,9 @@ const inferReferenceItem = (
 ): { item: string; price: number } | null => {
   const normalizedLabel = sanitize(label);
   const aliasesByItem = itemAliases[category];
+  const aliasEntries = Object.entries(aliasesByItem) as [string, string[]][];
 
-  for (const [item, aliases] of Object.entries(aliasesByItem)) {
+  for (const [item, aliases] of aliasEntries) {
     if (aliases.some((alias) => normalizedLabel.includes(alias))) {
       return {
         item,
